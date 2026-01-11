@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SesTech | PREMIUM AUDIO VISUAL</title>
+    <!-- Google Fonts: Bebas Neue & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { cream: '#F5F5DC', maroon: '#800000', maroonDark: '#5a0000' },
+                    fontFamily: { title: ['Bebas Neue', 'sans-serif'], sans: ['Montserrat', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F5F5DC; scroll-behavior: smooth; font-family: 'Montserrat', sans-serif; }
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+        .hero-shadow { text-shadow: 2px 4px 12px rgba(0,0,0,0.5); }
+        .glass-nav { background: rgba(128, 0, 0, 0.98); backdrop-filter: blur(8px); }
+        input[type="radio"]:checked + label { border-color: #800000; background-color: #800000; color: white; }
+        .product-card { transition: all 0.3s ease; }
+        .product-card:hover { transform: translateY(-8px); }
+        .filter-btn.active { background-color: #800000; color: #F5F5DC; border-color: #800000; }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- Navigasyon -->
+    <nav class="glass-nav text-cream p-5 sticky top-0 z-50 shadow-2xl">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex flex-col cursor-pointer" onclick="showView('home')">
+                <h1 class="text-3xl font-bold tracking-tighter leading-none font-title uppercase">SESTECH</h1>
+                <span class="text-[10px] tracking-[0.4em] uppercase opacity-90 font-semibold">PREMIUM AUDIO VISUAL</span>
+            </div>
+            <ul class="hidden lg:flex space-x-10 font-semibold text-xs uppercase tracking-[0.2em]">
+                <li><a href="javascript:void(0)" onclick="showView('home')" class="hover:text-white transition">Ana Sayfa</a></li>
+                <li><a href="#kategoriler" onclick="showView('home')" class="hover:text-white transition">Kategoriler</a></li>
+                <li><a href="#hakkimizda" onclick="showView('home')" class="hover:text-white transition">Hakkımızda</a></li>
+                <li><a href="#iletisim" onclick="showView('home')" class="hover:text-white transition">İletişim</a></li>
+            </ul>
+            <div class="relative cursor-pointer group" onclick="toggleCart(true)">
+                <i class="fas fa-shopping-bag text-2xl group-hover:scale-110 transition"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-white text-maroon text-[10px] rounded-full h-5 w-5 flex items-center justify-center font-bold">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ANA GÖRÜNÜM -->
+    <div id="home-view" class="view-section active">
+        <!-- Hero Section -->
+        <header class="relative h-[85vh] flex items-center justify-center text-center overflow-hidden">
+            <div class="absolute inset-0 bg-black/50 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=1920" class="absolute inset-0 w-full h-full object-cover" alt="SesTech Event Background">
+            <div class="relative z-20 px-4">
+                <h2 class="text-7xl md:text-9xl font-title text-white hero-shadow tracking-widest leading-none mb-6">PREMIUM AUDIO VISUAL</h2>
+                <div class="w-24 h-1 bg-cream mx-auto mb-8"></div>
+                <p class="text-cream text-lg md:text-xl uppercase tracking-[0.5em] mb-12 font-light italic">Teknolojinin Sahne Sanatıyla Buluştuğu Nokta</p>
+                <a href="#kategoriler" class="bg-maroon hover:bg-cream hover:text-maroon text-cream px-16 py-5 font-bold transition-all duration-300 uppercase tracking-widest text-xs inline-block shadow-2xl">Kategorileri İncele</a>
+            </div>
+        </header>
+
+        <!-- Akıllı Filtreleme Sistemi -->
+        <section class="container mx-auto pt-20 px-4">
+            <div class="bg-white p-8 shadow-xl border-t-4 border-maroon">
+                <h4 class="text-maroon font-title text-2xl tracking-widest mb-6 text-center uppercase">KULLANIM ALANINA GÖRE FİLTRELE</h4>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="filterByEvent('all')" class="filter-btn active border-2 border-gray-200 px-6 py-2 uppercase text-[10px] font-bold tracking-widest transition">TÜMÜ</button>
+                    <button onclick="filterByEvent('ev')" class="filter-btn border-2 border-gray-200 px-6 py-2 uppercase text-[10px] font-bold tracking-widest transition">Ev Partileri</button>
+                    <button onclick="filterByEvent('buyuk')" class="filter-btn border-2 border-gray-200 px-6 py-2 uppercase text-[10px] font-bold tracking-widest transition">Büyük Partiler</button>
+                    <button onclick="filterByEvent('konser')" class="filter-btn border-2 border-gray-200 px-6 py-2 uppercase text-[10px] font-bold tracking-widest transition">Konserler</button>
+                    <button onclick="filterByEvent('festival')" class="filter-btn border-2 border-gray-200 px-6 py-2 uppercase text-[10px] font-bold tracking-widest transition">Festivaller</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kategoriler -->
+        <section id="kategoriler" class="container mx-auto py-24 px-4 text-center">
+            <h3 class="text-4xl font-title text-maroon tracking-widest mb-16 uppercase">KİRALAMA KATALOGLARI</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <button onclick="renderCategory('Işık Sistemleri')" class="bg-white p-10 border border-gray-100 shadow-xl hover:bg-maroon hover:text-white transition group">
+                    <i class="fas fa-bolt-lightning text-4xl mb-4 text-maroon group-hover:text-white"></i>
+                    <span class="block font-bold uppercase text-[10px] tracking-widest">Işık Sistemleri</span>
+                </button>
+                <button onclick="renderCategory('DJ Setupları')" class="bg-white p-10 border border-gray-100 shadow-xl hover:bg-maroon hover:text-white transition group">
+                    <i class="fas fa-compact-disc text-4xl mb-4 text-maroon group-hover:text-white"></i>
+                    <span class="block font-bold uppercase text-[10px] tracking-widest">DJ Setupları</span>
+                </button>
+                <button onclick="renderCategory('Mikserler')" class="bg-white p-10 border border-gray-100 shadow-xl hover:bg-maroon hover:text-white transition group">
+                    <i class="fas fa-sliders-h text-4xl mb-4 text-maroon group-hover:text-white"></i>
+                    <span class="block font-bold uppercase text-[10px] tracking-widest">Mikserler</span>
+                </button>
+                <button onclick="renderCategory('Hoparlörler')" class="bg-white p-10 border border-gray-100 shadow-xl hover:bg-maroon hover:text-white transition group">
+                    <i class="fas fa-volume-up text-4xl mb-4 text-maroon group-hover:text-white"></i>
+                    <span class="block font-bold uppercase text-[10px] tracking-widest">Hoparlörler</span>
+                </button>
+            </div>
+            <div id="product-grid" class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-12 hidden"></div>
+        </section>
+
+        <!-- Hakkımızda -->
+        <section id="hakkimizda" class="bg-white py-24 border-y border-gray-100">
+            <div class="container mx-auto px-4 max-w-5xl">
+                <h3 class="text-4xl font-title text-maroon mb-8 text-center tracking-widest uppercase">KUSURSUZ DENEYİMİN 16 YILI</h3>
+                <div class="text-gray-700 leading-relaxed font-light italic text-center space-y-6">
+                    <p>2010 yılında kurulan SesTech, üst düzey ses ve ışık teknolojileri kiralama hizmetlerinde sektör lideri olma vizyonuyla yola çıkmıştır. Başta <strong>KüçükÇiftlik Park</strong>, <strong>Harbiye Cemil Topuzlu</strong> ve <strong>Sónar Istanbul (Zorlu PSM)</strong> gibi dev mekanlar olmak üzere, Türkiye'nin en prestijli etkinliklerine teknik altyapı desteği sağlamaktayız. Profesyonel ekibimiz ve dünya standartlarındaki ekipman parkurumuzla, her etkinlikte kusursuz deneyimi hedefliyoruz.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- İletişim -->
+        <section id="iletisim" class="container mx-auto py-24 px-4 grid grid-cols-1 md:grid-cols-2 gap-12 text-white">
+            <div class="bg-maroon p-12">
+                <h4 class="font-title text-3xl mb-8 tracking-widest uppercase">Lojistik & İletişim</h4>
+                <div class="space-y-6 text-sm">
+                    <p><strong>Genel Merkez:</strong> Meşrutiyet Mahallesi, Halaskargazi Caddesi No:124/A, Kat:3, Şişli, İstanbul.</p>
+                    <p><strong>Depo & Teknik Ofis:</strong> Ferhatpaşa Mahallesi, 32. Sokak, No:48/B, Lojistik Bölgesi, Ataşehir, İstanbul.</p>
+                    <p><strong>Operasyon Saatleri:</strong> Hafta içi ve Cumartesi: 09:00 - 21:00</p>
+                    <p class="text-2xl font-bold mt-4">0850 305 45 45</p>
+                </div>
+            </div>
+            <div class="bg-white p-12 shadow-xl border border-gray-100 flex items-center justify-center text-slate-900">
+                <div class="text-center">
+                    <i class="fas fa-shield-alt text-5xl text-maroon mb-4"></i>
+                    <p class="font-bold text-xs uppercase tracking-widest text-maroon">Kurumsal Güvenlik & Teknik Destek</p>
+                    <p class="text-gray-400 text-[10px] mt-2 italic">Tüm kiralama süreçleri SesTech teknik ekiplerince sigortalanmaktadır.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ÖDEME SAYFASI -->
+    <div id="checkout-view" class="view-section container mx-auto py-20 px-4">
+        <div class="flex flex-col lg:flex-row gap-12">
+            <div class="lg:w-2/3 bg-white p-12 shadow-2xl border-t-8 border-maroon">
+                <h3 class="text-3xl font-title text-maroon mb-10 tracking-widest uppercase text-left">GÜVENLİ ÖDEME FORMU</h3>
+                
+                <form id="payment-form" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                        <input type="text" placeholder="Ad Soyad" required class="w-full border-b p-3 focus:outline-none focus:border-maroon">
+                        <input type="text" placeholder="T.C. Kimlik No" maxlength="11" required class="w-full border-b p-3 focus:outline-none focus:border-maroon">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                        <input type="email" placeholder="E-posta" required class="w-full border-b p-3 focus:outline-none focus:border-maroon">
+                        <input type="tel" placeholder="Telefon Numarası" required class="w-full border-b p-3 focus:outline-none focus:border-maroon">
+                    </div>
+                    
+                    <div class="text-left">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Kurulum ve Teslimat Adresi</label>
+                        <textarea required class="w-full border-b p-3 h-20 focus:outline-none focus:border-maroon"></textarea>
+                    </div>
+
+                    <div class="flex items-center space-x-3 bg-gray-50 p-4 border border-gray-100">
+                        <input type="checkbox" id="diff-billing" onchange="toggleBilling(this.checked)" class="accent-maroon">
+                        <label for="diff-billing" class="text-xs font-bold text-gray-600 uppercase tracking-widest">Fatura adresi farklı olsun</label>
+                    </div>
+
+                    <div id="billing-section" class="hidden text-left">
+                        <label class="block text-[10px] font-bold text-maroon uppercase tracking-widest mb-2 italic">Fatura Adresi</label>
+                        <textarea placeholder="Fatura Bilgilerini Giriniz" class="w-full border border-gray-200 p-3 h-20 focus:outline-none focus:border-maroon"></textarea>
+                    </div>
+
+                    <div class="bg-gray-50 p-8 border border-gray-100 mt-10 text-left">
+                        <div class="flex justify-between items-center mb-6">
+                            <h4 class="font-bold text-xs uppercase tracking-widest italic">Kredi Kartı Ödeme Altyapısı</h4>
+                            <div class="flex space-x-3 text-3xl text-gray-300">
+                                <i class="fab fa-cc-visa"></i> <i class="fab fa-cc-mastercard"></i> 
+                                <span class="text-[10px] font-bold self-center border px-2">TROY</span>
+                                <i class="fab fa-cc-amex"></i> <i class="fab fa-cc-jcb"></i>
+                            </div>
+                        </div>
+                        <input type="text" placeholder="Kart Numarası" class="w-full p-4 border border-gray-200 focus:border-maroon outline-none mb-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" placeholder="AA / YY" class="p-4 border border-gray-200 outline-none">
+                            <input type="text" placeholder="CVC" class="p-4 border border-gray-200 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-6">
+                        <div class="flex items-center space-x-6 opacity-40">
+                            <div class="text-center"><i class="fas fa-lock text-2xl mb-1"></i><p class="text-[8px] font-bold uppercase">256-bit SSL</p></div>
+                            <div class="text-center"><i class="fas fa-shield-alt text-2xl mb-1"></i><p class="text-[8px] font-bold uppercase">3D Secure</p></div>
+                        </div>
+                        <button type="submit" class="bg-maroon text-white px-20 py-5 font-bold hover:bg-maroonDark transition uppercase tracking-widest text-xs shadow-xl">Ödemeyi Güvenle Tamamla</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="lg:w-1/3 text-left">
+                <div class="bg-white p-8 shadow-2xl border border-gray-100 sticky top-32">
+                    <h4 class="font-bold border-b pb-4 mb-6 uppercase text-xs tracking-widest italic">Kiralama Özeti</h4>
+                    <div id="checkout-summary" class="space-y-6 mb-10"></div>
+                    <div class="border-t-2 border-maroon pt-8 flex justify-between items-end">
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Tahmini Toplam</span>
+                        <span id="checkout-total" class="text-3xl font-bold text-maroon leading-none">0 TL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sepet Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-[450px] bg-white shadow-2xl z-[100] transform translate-x-full transition-transform duration-500 flex flex-col">
+        <div class="p-8 bg-maroon text-cream flex justify-between items-center">
+            <h3 class="font-bold uppercase tracking-[0.3em] text-sm italic">Kiralama Sepetiniz</h3>
+            <button onclick="toggleCart(false)" class="text-4xl text-white">&times;</button>
+        </div>
+        <div id="cart-items" class="flex-grow p-8 overflow-y-auto space-y-6"></div>
+        <div class="p-8 border-t bg-gray-50">
+            <div class="flex justify-between items-center mb-10">
+                <span class="text-gray-400 uppercase text-xs font-bold tracking-widest">Tahmini Bedel</span>
+                <span id="cart-total" class="text-2xl font-bold text-maroon">0 TL</span>
+            </div>
+            <button onclick="goToCheckout()" class="w-full bg-maroon text-white py-5 font-bold hover:bg-maroonDark transition uppercase tracking-[0.2em] text-xs shadow-lg">Siparişi Tamamla</button>
+        </div>
+    </div>
+
+    <footer class="bg-maroon text-cream/40 py-10 text-center text-[10px] uppercase tracking-[0.5em] mt-20">
+        <p>© 2026 SesTech. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script>
+        // ÜRÜN VERİLERİ + AÇIKLAMALAR + ETKİNLİK TÜRLERİ
+        const products = [
+            // IŞIK
+            { id: 1, cat: 'Işık Sistemleri', name: 'SSP DERON X40 Movinghead', price: 2200, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2J5v7G6qTf6ttp4ljKlh70HoWQYWky70O3g&s', tags: ['buyuk', 'konser', 'festival'], desc: 'Hızlı hareket kabiliyeti ve keskin ışık demeti ile profesyonel sahne robotu.' },
+            { id: 2, cat: 'Işık Sistemleri', name: 'STI LP 5403R Led Par 54x3W', price: 2500, img: 'https://muzikussu.com/sti-lp-5403r-led-par-isik-54x3-watt-17867-23-B.webp', tags: ['ev', 'buyuk', 'konser'], desc: 'Güçlü RGB renk karışımıyla sahne boyama ve ambiyans aydınlatması.' },
+            { id: 3, cat: 'Işık Sistemleri', name: 'Chauvet Cirrus Laser Ambiance', price: 2800, img: 'https://www.bormarket.net/images/urunler/chauvet-cirrus-led-efect-isik-697_1.jpg', tags: ['ev', 'buyuk'], desc: 'Lazer ve LED efektlerini birleştiren dinamik parti ışığı.' },
+            { id: 4, cat: 'Işık Sistemleri', name: 'Disco Topu 50cm (Aynalı Küre)', price: 1300, img: 'https://kiralikkamera.com.tr/wp-content/uploads/2024/05/disco-topu-kiralama-.webp', tags: ['ev', 'buyuk'], desc: 'Nostaljik ve etkileyici bir ışık yansıması yaratan 50cm ayna seti.' },
+            { id: 5, cat: 'Işık Sistemleri', name: 'American Audio DJ Inno Pocket', price: 3400, img: 'https://muzikussu.com/american-dj-inno-pocket-spot-kumandali-robot-16996-25-B.webp', tags: ['ev', 'buyuk'], desc: 'Kompakt boyutlu, mobil DJ’ler için ideal hızlı robot ışık.' },
+            { id: 6, cat: 'Işık Sistemleri', name: 'Antari ICE-101 Kuru Buz Makinesi', price: 5000, img: 'https://muzikdoktoru.com/antari-ice-101-1000-watt-kuru-buz-makinesi-36807-51-O.webp', tags: ['buyuk', 'konser', 'festival'], desc: 'Yer seviyesinde yoğun sis dumanı oluşturan profesyonel efekt makinesi.' },
+            
+            // DJ
+            { id: 7, cat: 'DJ Setupları', name: 'Pioneer DJ XDJ-RR', price: 3800, img: 'https://www.maydanozmuzik.com/pioneer-xdj-rr-58464-56-B.jpg', tags: ['ev', 'buyuk'], desc: 'Hepsi bir arada profesyonel DJ sistemi, USB üzerinden direkt performans.' },
+            { id: 8, cat: 'DJ Setupları', name: 'Pioneer DJ DDJ-FLX10', price: 3900, hasColor: true, img: 'https://www.sescibaba.com/ddj-flx-10-4-kanalli-dj-kontrol-cihazi-92572-95-B.webp', tags: ['ev', 'buyuk', 'konser'], desc: 'Gelişmiş stem kontrolü ve track separation özellikli 4 kanallı kontrol cihazı.' },
+            { id: 9, cat: 'DJ Setupları', name: 'Pioneer DJ XDJ-XZ System', price: 8500, img: 'https://www.sescibaba.com/dj-xdj-xz-4-kanal-dj-seti-pioneer-dj-xdj-xz-93786-58-B.jpg', tags: ['buyuk', 'konser'], desc: 'Kulüp standardında 4 kanallı hepsi bir arada DJ çözüm ünitesi.' },
+            { id: 10, cat: 'DJ Setupları', name: 'Denon DJ Prime 4+ All-in-One', price: 4500, img: 'https://www.sescibaba.com/prime-4plus-denon-dj-prime-4-95351-98-B.jpg', tags: ['buyuk', 'konser'], desc: 'Dahili Wi-Fi ve dokunmatik ekranlı bağımsız profesyonel DJ sistemi.' },
+            { id: 11, cat: 'DJ Setupları', name: 'Pioneer CDJ 3000 + DJM-900NXS2', price: 18000, img: 'https://muzikussu.com/pioneer-dj-cdj-3000-ve-djm-900nxs2-dj-setup-23040-23-B.webp', tags: ['konser', 'festival'], desc: 'Dünya arenalarının standart DJ setup’ı, rakipsiz ses kalitesi ve kontrol.' },
+            { id: 12, cat: 'DJ Setupları', name: 'Pioneer DJ XDJ-RX2', price: 4300, img: 'https://www.maydanozmuzik.com/pioneer-xdj-rx2-49445-56-O.jpg', tags: ['ev', 'buyuk'], desc: 'Performans odaklı, taşınabilir ve güçlü USB tabanlı DJ sistemi.' },
+            
+            // MİXER
+            { id: 13, cat: 'Mikserler', name: 'Soundcraft Signature 16 Mikser', price: 2400, img: 'https://sensonic.com.tr/cdn/shop/products/Soundcraft_Signature_16_1500x1500.jpg?v=1539626124', tags: ['buyuk', 'konser'], desc: 'Ghost mikrofon preamp teknolojisiyle kristal netliğinde 16 kanal mikser.' },
+            { id: 14, cat: 'Mikserler', name: 'Yamaha MGP16X Hibrit Mikser', price: 3200, img: 'https://muzikussu.com/yamaha-mgp16x-16-kanal-cift-effekt-deck-mikser-19273-17-B.webp', tags: ['buyuk', 'konser'], desc: 'Analog sıcaklığı dijital efektlerle birleştiren hibrit ses mikseri.' },
+            { id: 15, cat: 'Mikserler', name: 'Behringer X32 Dijital Mikser', price: 5000, img: 'https://img-zuhalmuzik.mncdn.com/mnresize/400/400/images/product/X32_1.png', tags: ['konser', 'festival'], desc: 'Canlı performans ve stüdyo kayıtları için endüstri standardı dijital mikser.' },
+            
+            // HOPARLÖR
+            { id: 16, cat: 'Hoparlörler', name: 'dB Technologies B-HYPE 8', price: 1900, img: 'https://productimages.hepsiburada.net/s/50/375-375/11052239781938.jpg', tags: ['ev'], desc: 'Küçük mekanlar ve ev partileri için yüksek verimli aktif hoparlör.' },
+            { id: 17, cat: 'Hoparlörler', name: 'Pioneer DJXPRS122 2000W', price: 3900, img: 'https://pioneerdjturkiye.com/wp-content/uploads/XPRS122-.png', tags: ['buyuk', 'konser'], desc: '2000W güç kapasitesiyle büyük etkinlikler için net ve vurucu ses.' },
+            { id: 18, cat: 'Hoparlörler', name: 'Behringer PK112 Pasif Set', price: 1600, img: 'https://www.maydanozmuzik.com/behringer-pk112-passive-600-watt-12-pa-speaker-system-53765-58-B.jpg', tags: ['ev', 'buyuk'], desc: 'Kompakt tasarımıyla dengeli ses çıkışı sağlayan pasif PA hoparlör seti.' },
+            { id: 19, cat: 'Hoparlörler', name: 'Alphatheta WAVE-EIGHT BT', price: 2100, img: 'https://www.elitmuzik.com.tr/alphatheta-wave-eight-sekiz-inc-tasinabilir-sarjli-hoparlor-dj-monitor-hoparlor-alphatheta-49116-21-O.jpg', tags: ['ev'], desc: 'Süper düşük gecikmeli kablosuz Bluetooth hoparlör sistemi.' },
+            { id: 20, cat: 'Hoparlörler', name: 'L-Acoustics Kara Line Array', price: 30000, img: 'https://www.l-acoustics.com/wp-content/uploads/2021/03/3DR_8xKara_IIM-BUMP_01.png', tags: ['konser', 'festival'], desc: 'Dünya arenalarının tercih ettiği, rakipsiz line-array ses teknolojisi.' },
+            { id: 21, cat: 'Hoparlörler', name: 'Funktion-One Res 2 Full Set', price: 10000, img: 'https://www.iconic-vinylstudio.com/wp-content/uploads/2021/05/5f83e67a2b59b60006889e25.jpg', tags: ['konser', 'festival'], desc: 'Efsanevi ses tasarımıyla festival ve kulüp etkinliklerinin kalbi.' }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        function showView(viewId) {
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById(viewId + '-view');
+            if(target) target.classList.add('active');
+            toggleCart(false);
+            window.scrollTo(0,0);
+        }
+
+        function filterByEvent(type) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const grid = document.getElementById('product-grid');
+            if(!grid.classList.contains('hidden')) {
+                // Eğer ürün listesi açıksa filtrele
+                const currentCat = grid.dataset.category;
+                renderCategory(currentCat);
+            } else {
+                // Değilse sadece filtreyi kaydet ve kullanıcıya kategorilere bakmasını söyle
+                alert('Filtre seçildi. Şimdi ekipman listelemek için bir kategoriye tıklayınız.');
+            }
+        }
+
+        function renderCategory(catName) {
+            const grid = document.getElementById('product-grid');
+            grid.classList.remove('hidden');
+            grid.dataset.category = catName;
+
+            let filtered = products.filter(p => p.cat === catName);
+            
+            // Eğer "Tümü" harici bir filtre seçiliyse
+            if(currentFilter !== 'all') {
+                filtered = filtered.filter(p => p.tags.includes(currentFilter));
+            }
+
+            if(filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-10 text-gray-400 italic">Seçilen filtreye uygun ekipman bulunamadı. Lütfen filtreyi değiştiriniz.</div>`;
+            } else {
+                grid.innerHTML = filtered.map(p => `
+                    <div class="bg-white p-6 shadow-xl border border-gray-50 flex flex-col product-card text-left">
+                        <img src="${p.img}" class="w-full h-48 object-cover mb-4 grayscale hover:grayscale-0 transition">
+                        <h5 class="font-bold text-xs uppercase mb-1">${p.name}</h5>
+                        <p class="text-[10px] text-gray-500 mb-4 h-12 leading-relaxed italic border-l-2 border-maroon pl-2">${p.desc}</p>
+                        
+                        ${p.hasColor ? `
+                        <div class="flex space-x-2 mb-6">
+                            <input type="radio" name="clr-${p.id}" id="bk-${p.id}" value="Siyah" checked class="hidden">
+                            <label for="bk-${p.id}" class="border text-[9px] px-2 py-1 font-bold cursor-pointer uppercase tracking-tighter">Siyah</label>
+                            <input type="radio" name="clr-${p.id}" id="wt-${p.id}" value="Beyaz" class="hidden">
+                            <label for="wt-${p.id}" class="border text-[9px] px-2 py-1 font-bold cursor-pointer uppercase tracking-tighter">Beyaz</label>
+                        </div>` : ''}
+                        
+                        <div class="mt-auto pt-6 border-t flex justify-between items-center text-slate-900">
+                            <span class="text-maroon font-bold text-sm">${p.price.toLocaleString('tr-TR')} TL</span>
+                            <button onclick="addToCart(${p.id})" class="bg-maroon text-white p-3 hover:bg-maroonDark transition">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            const offset = grid.offsetTop - 150;
+            window.scrollTo({ top: offset, behavior: 'smooth' });
+        }
+
+        function toggleCart(open) {
+            document.getElementById('cart-sidebar').style.transform = open ? 'translateX(0)' : 'translateX(100%)';
+        }
+
+        function toggleBilling(show) {
+            document.getElementById('billing-section').classList.toggle('hidden', !show);
+        }
+
+        function addToCart(id) {
+            const prod = products.find(x => x.id === id);
+            let clr = '';
+            if(prod.hasColor) {
+                const checkedRadio = document.querySelector(`input[name="clr-${id}"]:checked`);
+                clr = checkedRadio ? checkedRadio.value : 'Siyah';
+            }
+            const cartKey = id + clr;
+            const exists = cart.find(x => x.cartKey === cartKey);
+            
+            if(exists) {
+                exists.qty++;
+            } else {
+                cart.push({...prod, cartKey, clr, qty: 1});
+            }
+            updateUI();
+            toggleCart(true);
+        }
+
+        function changeQty(key, delta) {
+            const item = cart.find(x => x.cartKey === key);
+            if(item) {
+                item.qty += delta;
+                if(item.qty <= 0) cart = cart.filter(x => x.cartKey !== key);
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            const count = cart.reduce((a, b) => a + b.qty, 0);
+            document.getElementById('cart-count').innerText = count;
+
+            let total = 0;
+            const cartHtml = cart.map(item => {
+                total += (item.price * item.qty);
+                return `
+                <div class="border-b pb-4 text-left">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="w-2/3">
+                            <h6 class="text-[10px] font-bold uppercase leading-tight">${item.name}</h6>
+                            ${item.clr ? `<span class="text-[8px] text-gray-400 font-bold uppercase tracking-widest">RENK: ${item.clr}</span>` : ''}
+                        </div>
+                        <span class="text-maroon font-bold text-xs">${(item.price * item.qty).toLocaleString('tr-TR')} TL</span>
+                    </div>
+                    <div class="flex items-center space-x-3 bg-gray-50 inline-flex p-1 border">
+                        <button onclick="changeQty('${item.cartKey}', -1)" class="px-2 text-maroon font-bold">-</button>
+                        <span class="text-xs font-bold">${item.qty}</span>
+                        <button onclick="changeQty('${item.cartKey}', 1)" class="px-2 text-maroon font-bold">+</button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            document.querySelectorAll('#cart-total, #checkout-total').forEach(el => {
+                el.innerText = total.toLocaleString('tr-TR') + " TL";
+            });
+
+            document.getElementById('cart-items').innerHTML = cart.length ? cartHtml : '<p class="text-center italic opacity-30 mt-10">Sepetiniz Boş</p>';
+            
+            document.getElementById('checkout-summary').innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center text-[11px] font-medium border-b pb-4 border-gray-50 text-left">
+                    <div class="w-1/2">
+                        <span>${item.name} ${item.clr ? `(${item.clr})` : ''}</span>
+                        <p class="text-maroon font-bold">${item.price.toLocaleString('tr-TR')} TL</p>
+                    </div>
+                    <div class="flex items-center space-x-3 bg-gray-50 p-1 border">
+                        <button type="button" onclick="changeQty('${item.cartKey}', -1)" class="px-2 text-maroon font-bold">-</button>
+                        <span class="text-xs font-bold">${item.qty}</span>
+                        <button type="button" onclick="changeQty('${item.cartKey}', 1)" class="px-2 text-maroon font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function goToCheckout() {
+            if(!cart.length) {
+                alert("Sepetiniz boş.");
+                return;
+            }
+            showView('checkout');
+        }
+
+        document.getElementById('payment-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Sipariş talebiniz başarıyla iletilmiştir. SesTech uzman kadrosu kurulum ve operasyon detayları için kısa süre içinde sizinle iletişime geçecektir.');
+            cart = [];
+            updateUI();
+            showView('home');
+        });
+    </script>
+</body>
+</html>
